@@ -1,0 +1,249 @@
+/* Paleta de Cores Institucional WEG */
+:root {
+    --weg-blue: #00579D;         /* Azul corporativo principal WEG */
+    --weg-blue-dark: #003B70;    /* Azul marinho profundo para contrastes e hover */
+    --weg-blue-light: #E6F0F8;   /* Azul suave para destaques e badges */
+    --weg-accent: #0082C8;       /* Azul vibrante secundário */
+    --bg-page: #F4F7FA;          /* Cinza-gelo industrial para fundo */
+    --bg-card: #FFFFFF;          /* Branco puro para cartões */
+    --text-main: #1E293B;        /* Cinza chumbo para leitura confortável */
+    --text-muted: #475569;       /* Cinza médio para subtítulos */
+    --border-color: #CBD5E1;     /* Borda sutil */
+    --code-bg: #0F172A;          /* Fundo escuro para bloco de código */
+    --code-text: #E2E8F0;        /* Texto claro para sintaxe */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Cabeçalho Principal */
+.topbar {
+    background: linear-gradient(135deg, var(--weg-blue-dark) 0%, var(--weg-blue) 100%);
+    color: #FFFFFF;
+    padding: 45px 0;
+    border-bottom: 5px solid var(--weg-accent);
+    margin-bottom: 30px;
+}
+
+.brand-badge {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+
+.topbar h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.topbar .subtitle {
+    font-size: 1.05rem;
+    color: #DBEAFE;
+    max-width: 700px;
+}
+
+/* Cartões de Conteúdo */
+.card {
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 59, 112, 0.06);
+    border: 1px solid #E2E8F0;
+}
+
+.context-card {
+    border-left: 6px solid var(--weg-blue);
+}
+
+.context-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.location-tag {
+    background-color: var(--weg-blue-light);
+    color: var(--weg-blue-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid #BFDBFE;
+}
+
+h2 {
+    color: var(--weg-blue-dark);
+    font-size: 1.35rem;
+    margin-bottom: 14px;
+}
+
+p {
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+/* Grid de Conceitos */
+.grid-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.feature-box {
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--weg-blue);
+    border-radius: 6px;
+    padding: 18px;
+}
+
+.feature-box h3 {
+    color: var(--weg-blue);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.feature-box p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* Código Inline */
+code {
+    background-color: var(--weg-blue-light);
+    color: var(--weg-blue-dark);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "Fira Code", Consolas, Monaco, monospace;
+    font-size: 0.88em;
+    font-weight: 600;
+}
+
+/* Tabela de Funções */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: var(--weg-blue);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+tr:nth-child(even) {
+    background-color: #F8FAFC;
+}
+
+/* Bloco de Código Python */
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.code-header h2 {
+    margin-bottom: 0;
+}
+
+#btnCopiar {
+    background-color: var(--weg-blue);
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#btnCopiar:hover {
+    background-color: var(--weg-blue-dark);
+}
+
+#btnCopiar.copiado {
+    background-color: #15803D;
+}
+
+pre {
+    background-color: var(--code-bg);
+    color: var(--code-text);
+    padding: 20px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    border: 1px solid #1E293B;
+}
+
+pre code {
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+    font-weight: 400;
+}
+
+/* Rodapé */
+.footer {
+    background-color: var(--weg-blue-dark);
+    color: #DBEAFE;
+    text-align: center;
+    padding: 22px 0;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+.footer strong {
+    color: #FFFFFF;
+}

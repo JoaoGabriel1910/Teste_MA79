@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação Técnica | Sistema de Cadastro de Motores</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="container topbar-content">
+            <div class="brand-badge">PROJETO ACADÊMICO • PYTHON</div>
+            <h1>Sistema de Cadastro de Motores</h1>
+            <p class="subtitle">Documentação da estrutura monolítica em memória utilizando funções e listas (arrays)</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Seção de Contexto Institucional -->
+        <section class="card context-card">
+            <div class="context-header">
+                <h2>Contexto de Desenvolvimento</h2>
+                <span class="location-tag">Jaraguá do Sul - SC</span>
+            </div>
+            <p>
+                Este projeto foi desenvolvido no <strong>CentroWEG</strong>, unidade educacional do <strong>SENAI</strong> localizada dentro do complexo fabril da <strong>WEG</strong> em Jaraguá do Sul, Santa Catarina.
+            </p>
+            <p>
+                O objetivo da atividade é aplicar conceitos fundamentais de lógica de programação e estruturação de dados em Python para simular o gerenciamento básico de ativos industriais (motores elétricos), operando inteiramente em memória RAM sem dependência de bancos de dados externos.
+            </p>
+        </section>
+
+        <!-- Seção de Explicação da Arquitetura -->
+        <section class="card">
+            <h2>Arquitetura e Funcionamento do Código</h2>
+            <p>
+                O script foi projetado de forma <strong>monolítica</strong> (arquivo único <code>.py</code>) para facilitar a execução e validação rápida em ambiente de testes. A lógica divide-se em quatro pilares principais:
+            </p>
+
+            <div class="grid-features">
+                <div class="feature-box">
+                    <h3>1. Armazenamento em Array</h3>
+                    <p>
+                        Utiliza uma lista global (<code>motores = []</code>) atuando como array dinâmico. Cada elemento inserido é um dicionário (<code>dict</code>) contendo chave e valor para <em>código, modelo, potência, RPM e tensão</em>.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>2. Modularização por Funções</h3>
+                    <p>
+                        Cada operação do ciclo <strong>CRUD</strong> (Cadastrar, Listar, Buscar, Atualizar e Remover) é isolada em sua própria função, mantendo o código organizado e fácil de dar manutenção.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>3. Integridade e Validação</h3>
+                    <p>
+                        A função auxiliar <code>buscar_indice_por_codigo()</code> impede o cadastro de códigos duplicados. Blocos <code>try/except</code> tratam entradas inválidas nos campos numéricos (Potência e RPM).
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>4. Massa de Dados Inicial</h3>
+                    <p>
+                        Na inicialização da função <code>main()</code>, dois registros de motores (<code>MTR-01</code> e <code>MTR-02</code>) são carregados automaticamente na lista para permitir testes imediatos de consulta e edição.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Fluxo de Funções -->
+        <section class="card">
+            <h2>Mapa de Funções do Script</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Função</th>
+                            <th>Responsabilidade</th>
+                            <th>Comportamento no Array</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>exibir_menu()</code></td>
+                            <td>Interface textual no terminal</td>
+                            <td>Apenas exibição visual das opções disponíveis.</td>
+                        </tr>
+                        <tr>
+                            <td><code>buscar_indice_por_codigo()</code></td>
+                            <td>Localização de registros</td>
+                            <td>Percorre a lista com <code>enumerate()</code> e retorna a posição (índice) ou <code>-1</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>cadastrar_motor()</code></td>
+                            <td>Inclusão de novo item</td>
+                            <td>Valida duplicidade, cria o dicionário e insere com <code>motores.append()</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>listar_motores()</code></td>
+                            <td>Relatório geral</td>
+                            <td>Itera sobre todos os dicionários armazenados na lista e exibe seus atributos.</td>
+                        </tr>
+                        <tr>
+                            <td><code>atualizar_motor()</code></td>
+                            <td>Edição parcial ou total</td>
+                            <td>Acessa o índice diretamente e sobrescreve apenas os campos preenchidos.</td>
+                        </tr>
+                        <tr>
+                            <td><code>remover_motor()</code></td>
+                            <td>Exclusão de registro</td>
+                            <td>Remove o item da memória pelo índice utilizando <code>motores.pop(indice)</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção do Código Fonte Completo -->
+        <section class="card">
+            <div class="code-header">
+                <h2>Código-Fonte Completo (Python)</h2>
+                <button id="btnCopiar" onclick="copiarCodigo()">Copiar Código</button>
+            </div>
+            <pre><code id="blocoCodigo"># Lista (array) global para armazenar os dicionários de motores em memória
+motores = []
+
+def exibir_menu():
+    print("\n" + "="*35)
+    print("   SISTEMA DE CADASTRO DE MOTORES")
+    print("="*35)
+    print("1 - Cadastrar novo motor")
+    print("2 - Listar todos os motores")
+    print("3 - Buscar motor por código")
+    print("4 - Atualizar dados de um motor")
+    print("5 - Remover motor")
+    print("0 - Sair")
+    print("="*35)
+
+def buscar_indice_por_codigo(codigo):
+    """Retorna o índice do motor na lista ou -1 se não existir."""
+    for i, motor in enumerate(motores):
+        if motor["codigo"] == codigo:
+            return i
+    return -1
+
+def cadastrar_motor():
+    print("\n--- NOVO CADASTRO ---")
+    codigo = input("Código/Série do motor: ").strip().upper()
+    
+    if not codigo:
+        print("Erro: O código não pode ficar em branco.")
+        return
+
+    if buscar_indice_por_codigo(codigo) != -1:
+        print(f"Erro: Já existe um motor cadastrado com o código '{codigo}'.")
+        return
+
+    modelo = input("Modelo/Fabricante: ").strip()
+    
+    try:
+        potencia = float(input("Potência (CV ou HP): "))
+        rpm = int(input("Rotação (RPM): "))
+        tensao = input("Tensão (ex: 220V/380V): ").strip()
+    except ValueError:
+        print("Erro: Potência e RPM devem ser valores numéricos. Cadastro cancelado.")
+        return
+
+    novo_motor = {
+        "codigo": codigo,
+        "modelo": modelo,
+        "potencia": potencia,
+        "rpm": rpm,
+        "tensao": tensao
+    }
+    motores.append(novo_motor)
+    print(f"Sucesso! Motor '{codigo}' cadastrado.")
+
+def listar_motores():
+    print("\n--- LISTA DE MOTORES CADASTRADOS ---")
+    if not motores:
+        print("Nenhum motor cadastrado no momento.")
+        return
+
+    for m in motores:
+        print(f"Cód: {m['codigo']} | Modelo: {m['modelo']} | "
+              f"Potência: {m['potencia']} CV | RPM: {m['rpm']} | Tensão: {m['tensao']}")
+    print(f"\nTotal de registros: {len(motores)}")
+
+def buscar_motor():
+    print("\n--- BUSCAR MOTOR ---")
+    codigo = input("Digite o código do motor: ").strip().upper()
+    indice = buscar_indice_por_codigo(codigo)
+
+    if indice != -1:
+        m = motores[indice]
+        print("\nMotor encontrado:")
+        print(f"  Código:   {m['codigo']}")
+        print(f"  Modelo:   {m['modelo']}")
+        print(f"  Potência: {m['potencia']} CV")
+        print(f"  RPM:      {m['rpm']}")
+        print(f"  Tensão:   {m['tensao']}")
+    else:
+        print("Motor não encontrado.")
+
+def atualizar_motor():
+    print("\n--- ATUALIZAR MOTOR ---")
+    codigo = input("Digite o código do motor que deseja alterar: ").strip().upper()
+    indice = buscar_indice_por_codigo(codigo)
+
+    if indice == -1:
+        print("Motor não encontrado.")
+        return
+
+    m = motores[indice]
+    print("Pressione ENTER para manter o valor atual.")
+
+    novo_modelo = input(f"Modelo [{m['modelo']}]: ").strip()
+    nova_potencia = input(f"Potência [{m['potencia']}]: ").strip()
+    novo_rpm = input(f"RPM [{m['rpm']}]: ").strip()
+    nova_tensao = input(f"Tensão [{m['tensao']}]: ").strip()
+
+    try:
+        if novo_modelo:
+            m["modelo"] = novo_modelo
+        if nova_potencia:
+            m["potencia"] = float(nova_potencia)
+        if novo_rpm:
+            m["rpm"] = int(novo_rpm)
+        if nova_tensao:
+            m["tensao"] = nova_tensao
+        print("Dados atualizados com sucesso!")
+    except ValueError:
+        print("Erro: Valor numérico inválido informado.")
+
+def remover_motor():
+    print("\n--- REMOVER MOTOR ---")
+    codigo = input("Digite o código do motor para remover: ").strip().upper()
+    indice = buscar_indice_por_codigo(codigo)
+
+    if indice != -1:
+        removido = motores.pop(indice)
+        print(f"Motor '{removido['codigo']} - {removido['modelo']}' removido com sucesso.")
+    else:
+        print("Motor não encontrado.")
+
+def main():
+    # Dados pré-cadastrados para facilitar os testes iniciais
+    motores.append({"codigo": "MTR-01", "modelo": "WEG W22", "potencia": 5.0, "rpm": 1750, "tensao": "220V/380V"})
+    motores.append({"codigo": "MTR-02", "modelo": "Siemens 1LE0", "potencia": 10.0, "rpm": 3500, "tensao": "380V/660V"})
+
+    while True:
+        exibir_menu()
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            cadastrar_motor()
+        elif opcao == "2":
+            listar_motores()
+        elif opcao == "3":
+            buscar_motor()
+        elif opcao == "4":
+            atualizar_motor()
+        elif opcao == "5":
+            remover_motor()
+        elif opcao == "0":
+            print("Encerrando o sistema...")
+            break
+        else:
+            print("Opção inválida! Tente novamente.")
+
+if __name__ == "__main__":
+    main()</code></pre>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Desenvolvido no <strong>CentroWEG / SENAI</strong> — Jaraguá do Sul, Santa Catarina.</p>
+        </div>
+    </footer>
+
+    <script>
+        function copiarCodigo() {
+            const codigo = document.getElementById("blocoCodigo").innerText;
+            const btn = document.getElementById("btnCopiar");
+            
+            navigator.clipboard.writeText(codigo).then(() => {
+                btn.textContent = "Código Copiado!";
+                btn.classList.add("copiado");
+                setTimeout(() => {
+                    btn.textContent = "Copiar Código";
+                    btn.classList.remove("copiado");
+                }, 2500);
+            });
+        }
+    </script>
+
+</body>
+</html>
